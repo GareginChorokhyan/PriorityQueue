@@ -36,21 +36,19 @@ The design is split into two layers:
 
 ## Class and Dependency Diagram
 
-```text
-main.cpp
-   |
-   v
-priorityQueue<T, Container, Compare>
-   |- owns -> Container c   (default: std::vector<T>)
-   |- owns -> Compare cmp   (ordering policy)
-   |
-   +--> calls Heap::makeHeap(...)
-   +--> calls Heap::pushHeap(...)
-   +--> calls Heap::popHeap(...)
-                     |
-                     +--> uses Heap::Heapify(...)
-                           |- uses Heap::getLeft(...)
-                           |- uses Heap::getRight(...)
+```mermaid
+flowchart TD
+    A[main.cpp] --> B[priorityQueue<T, Container, Compare>]
+    B --> C[Container c]
+    B --> D[Compare cmp]
+
+    B --> E[Heap::makeHeap]
+    B --> F[Heap::pushHeap]
+    B --> G[Heap::popHeap]
+
+    G --> H[Heap::Heapify]
+    H --> I[Heap::getLeft]
+    H --> J[Heap::getRight]
 ```
 
 ## Dependency Notes
